@@ -1,0 +1,10 @@
+/* Shared LIVE / PLAY report presentation; no map or layout ownership. */
+.sc-report-evidence { margin: 12px 0; padding: 10px; border: 1px solid rgba(148,163,184,.32); border-radius: 6px; }
+.sc-report-evidence h3 { margin: 0 0 8px; font-size: 12px; font-weight: 600; }
+.sc-report-evidence__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 0; }
+.sc-report-evidence__grid > div { min-width: 0; }
+.sc-report-evidence__grid dt { display: flex; align-items: center; gap: 5px; font-size: 11px; line-height: 1.4; opacity: .85; }
+.sc-report-evidence__grid dt svg { width: 15px; height: 15px; flex: 0 0 15px; }
+.sc-report-evidence__grid dd { margin: 4px 0 0; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.sc-report-evidence p { margin: 9px 0 0; font-size: 11px; line-height: 1.5; }
+@media (max-width: 360px) { .sc-report-evidence__grid { grid-template-columns: 1fr; } }
