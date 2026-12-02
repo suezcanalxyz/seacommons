@@ -89,5 +89,37 @@ class TestLearningGate(unittest.TestCase):
         self.assertEqual(r["eligible_count"],1)
 
 
+    def test_external_source_version_change_requires_new_review(self):
+        e = example()
+        approval = approved(e)
+        e["evidence"][1]["sha256"] = "c" * 64
+        self.assertEqual(assess(e, approval)[0], "review")
+
+    def test_expired_is_not_a_negative_label(self):
+        e = example(label="expired")
+        self.assertEqual(assess(e, approved(e))[1], ("unverified_label",))
+
+    def test_legacy_verified_claim_is_not_review(self):
+        rows = [{"verification_status": "verified", "evidence": [{}, {}]},
+                {"verification_status": "multi_source_corroborated", "evidence": [{}, {}]}]
+        result = audit_legacy_dossiers(rows)
+        self.assertEqual(result["eligible_count"], 0)
+        self.assertEqual(result["review_count"], 2)
+
+    def test_timezone_and_source_provenance_fail_closed(self):
+        e = example()
+        e["evidence"][0]["observed_at"] = "2026-01-01T10:00:00"
+        self.assertEqual(assess(e, approved(e))[0], "review")
+        e = example()
+        e["evidence"][0]["lineage"] = ""
+        self.assertEqual(assess(e, approved(e))[0], "review")
+
+    def test_unresolved_counterevidence_invalidates_prior_approval(self):
+        e = example()
+        approval = approved(e)
+        e["contradictions"] = ["document under correction"]
+        self.assertEqual(assess(e, approval)[1], ("unresolved_contradictions",))
+
+
 if __name__ == "__main__":
     unittest.main()
