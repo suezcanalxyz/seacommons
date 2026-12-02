@@ -33,3 +33,39 @@ weights or production code paths modified.
 
 Rollback: discard this research branch or revert its additive files. No migrations,
 services or production dependencies.
+
+
+## Sequence / PLAY research milestone — 2026-12-02
+
+Goal: a curated retrospective document collection of closed cases, with explicit
+human review, redaction, source provenance and counter-evidence. This offline
+learning gate does not grant publication permission; an independent publication
+review must verify scope and privacy. No live tracking, automatic case
+association, public location enrichment, or automated promotion is in scope.
+
+The two-node sequence should consume versioned evidence metadata and immutable
+review exports, not generate its own approvals. VM: lightweight aggregate
+quality checks and retention. PC: bounded offline model evaluation on admitted
+redacted examples, with resource and battery gates. A failed or unavailable
+stage preserves the preceding artifact and records its reason. No auto-deploy.
+News items are documents, not votes; distinguish publication date from event
+date, group republished claims, record corrections, and invalidate approvals
+when evidence changes.
+
+Current measured readiness: the frozen archive has 4,112 verified parts and
+41,106,622 records; the recent increment is not yet a merged raw dataset.
+The aggregate audit had 7,768 hypotheses, 32 corroborated-stage records, and
+zero explicit reviews. These counts do not establish case accuracy. The
+retrospective document pilot contains seven source records across two historic
+cases outside the verified archive interval; no database matches or independently
+reviewed labels were created. The statistical ingestion quality model is not a
+case classifier. Do not treat expired cases as negatives or synthetic faults as
+real-world accuracy.
+
+The existing full CI runs pytest. Five additional regression tests (17 total)
+were executed successfully in an isolated VM directory: revised evidence
+invalidates approval, expired labels are rejected, legacy verification claims
+do not establish independent review, timestamps/source metadata are required,
+and unresolved counter-evidence blocks admission. Remote CI and human review
+remain outstanding. A future release needs a frozen independently reviewed
+benchmark, a redaction and publication audit, and explicit release approval.
