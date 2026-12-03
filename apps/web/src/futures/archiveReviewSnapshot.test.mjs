@@ -22,3 +22,13 @@ test('coverage and discovery counts use separate denominators',()=>{
  assert.ok(d.catalog_records>=d.distinct_urls);
  assert.equal(Object.values(d.catalogs).reduce((a,b)=>a+b,0),d.catalog_records);
 });
+
+test('SeaCommons editorial reporting is never inferred from an external event date',()=>{
+ assert.equal(d.cases.length,14);
+ for(const c of d.cases){
+  assert.equal(c.seacommons_report.status,'publication_not_verified');
+  assert.equal(c.seacommons_report.reported_at,null);
+  assert.equal(c.seacommons_report.summary,null);
+  assert.equal(c.seacommons_report.publication_url,null);
+ }
+});
