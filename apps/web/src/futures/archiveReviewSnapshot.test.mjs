@@ -32,3 +32,14 @@ test('SeaCommons editorial reporting is never inferred from an external event da
   assert.equal(c.seacommons_report.publication_url,null);
  }
 });
+
+test('chronology and lead-time are explicit and unknown rather than invented',()=>{
+ for (const [i,c] of d.cases.entries()){
+  if(i) assert.ok(d.cases[i-1].event_date<=c.event_date);
+  assert.equal(c.external_publication_at,null);
+  assert.equal(c.external_publication_precision,null);
+  assert.equal(c.validation_at,null);
+  assert.equal(c.lead_time_status,'not_established');
+  assert.equal(c.detection_lead_time_minutes,null);
+ }
+});
