@@ -33,9 +33,11 @@ export default function ArchiveReview() {
     </section>
     <section className="future-section">
       <h2>Documentary case review</h2>
-      <p>Only public historical civil-safety reports. An event account does not establish an association with internal observations. Repeated reports may share one originating source.</p>
-      <Table headers={['Case','Event date','SeaCommons detection','Original classification','What is documented','Sources','Review outcome']} rows={d.cases.map((c)=>({key:c.case+':'+c.event_date,values:[
-        c.case,c.event_date,c.seacommons_detection_date||'Not established',c.original_seacommons_classification||'Not established',
+      <p>Only public historical civil-safety reports. An event account does not establish an association with internal observations. SeaCommons reporting, detection time and external event date are separate. Unverified publication fields do not mean no report exists. Repeated reports may share one originating source.</p>
+      <Table headers={['Case','External event date','What SeaCommons reported','SeaCommons report date (UTC)','SeaCommons detection','Original classification','External evidence','Sources','Review outcome']} rows={d.cases.map((c)=>({key:c.case+':'+c.event_date,values:[
+        c.case,c.event_date,
+        <>{c.seacommons_report?.summary || 'Not verified'}<p>{label(c.seacommons_report?.status)}</p>{c.seacommons_report?.publication_url && <a href={c.seacommons_report.publication_url} target="_blank" rel="noopener noreferrer">Publication</a>}<p>{c.seacommons_report?.review_note}</p></>,
+        c.seacommons_report?.reported_at || 'Not established',c.seacommons_detection_date||'Not established',c.original_seacommons_classification||'Not established',
         <>{c.public_event_summary}<p>{c.review_basis}</p></>,
         <>{c.sources.map(s=><p key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.publisher}</a> ({label(s.access)})</p>)}</>,
         <>{label(c.documentary_status)}<p>Independent confirmation: {label(c.independent_confirmation)}</p><p>Classification: {label(c.classification_outcome)}</p></>
