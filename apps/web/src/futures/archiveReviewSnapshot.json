@@ -102,7 +102,14 @@
       "independent_confirmation": "not_established",
       "original_seacommons_classification": null,
       "seacommons_detection_date": null,
-      "classification_outcome": "indeterminate"
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      }
     },
     {
       "case": "SERENE THEODORA",
@@ -121,7 +128,14 @@
       "independent_confirmation": "not_established",
       "original_seacommons_classification": null,
       "seacommons_detection_date": null,
-      "classification_outcome": "indeterminate"
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      }
     },
     {
       "case": "MSC Clorinda",
@@ -146,7 +160,14 @@
       "independent_confirmation": "not_established",
       "original_seacommons_classification": null,
       "seacommons_detection_date": null,
-      "classification_outcome": "indeterminate"
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      }
     },
     {
       "case": "Eirini K",
@@ -177,7 +198,14 @@
       "independent_confirmation": "not_established",
       "original_seacommons_classification": null,
       "seacommons_detection_date": null,
-      "classification_outcome": "indeterminate"
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      }
     },
     {
       "case": "ALSU / TUGBERK IMAMOGLU",
@@ -196,7 +224,14 @@
       "independent_confirmation": "not_established",
       "original_seacommons_classification": null,
       "seacommons_detection_date": null,
-      "classification_outcome": "indeterminate"
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      }
     },
     {
       "case": "ALISUVAR MAMMADOV",
@@ -215,7 +250,14 @@
       "independent_confirmation": "not_established",
       "original_seacommons_classification": null,
       "seacommons_detection_date": null,
-      "classification_outcome": "indeterminate"
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      }
     },
     {
       "case": "IVYAN",
@@ -234,7 +276,14 @@
       "independent_confirmation": "not_established",
       "original_seacommons_classification": null,
       "seacommons_detection_date": null,
-      "classification_outcome": "indeterminate"
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      }
     },
     {
       "case": "MED EMRE",
@@ -259,7 +308,14 @@
       "independent_confirmation": "not_established",
       "original_seacommons_classification": null,
       "seacommons_detection_date": null,
-      "classification_outcome": "indeterminate"
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      }
     },
     {
       "case": "MEIN SCHIFF 3",
@@ -278,7 +334,14 @@
       "independent_confirmation": "not_established",
       "original_seacommons_classification": null,
       "seacommons_detection_date": null,
-      "classification_outcome": "indeterminate"
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      }
     },
     {
       "case": "MIRO G",
@@ -297,7 +360,14 @@
       "independent_confirmation": "not_established",
       "original_seacommons_classification": null,
       "seacommons_detection_date": null,
-      "classification_outcome": "indeterminate"
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      }
     },
     {
       "case": "BILBAO TRADER",
@@ -322,7 +392,14 @@
       "independent_confirmation": "not_established",
       "original_seacommons_classification": null,
       "seacommons_detection_date": null,
-      "classification_outcome": "indeterminate"
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      }
     },
     {
       "case": "KILDA",
@@ -341,7 +418,14 @@
       "independent_confirmation": "not_established",
       "original_seacommons_classification": null,
       "seacommons_detection_date": null,
-      "classification_outcome": "indeterminate"
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      }
     },
     {
       "case": "AS DREAM",
@@ -372,7 +456,14 @@
       "independent_confirmation": "not_established",
       "original_seacommons_classification": null,
       "seacommons_detection_date": null,
-      "classification_outcome": "indeterminate"
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      }
     },
     {
       "case": "VENEZIA",
@@ -391,7 +482,14 @@
       "independent_confirmation": "not_established",
       "original_seacommons_classification": null,
       "seacommons_detection_date": null,
-      "classification_outcome": "indeterminate"
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      }
     }
   ]
 }
