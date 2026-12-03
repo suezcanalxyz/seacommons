@@ -1,0 +1,139 @@
+{
+  "schema": "archive-review-snapshot-v1",
+  "generated_at": "2026-12-03T17:14:53.329723+00:00",
+  "mode": "dated_snapshot",
+  "structural_scan": {
+    "source_observations": {
+      "rows": 3312350,
+      "complete": true
+    },
+    "vessel_tracks": {
+      "rows": 48612509,
+      "complete": true
+    }
+  },
+  "episode_total": 45079,
+  "catalog_records": 377,
+  "distinct_urls": 377,
+  "catalogs": {
+    "govuk": 293,
+    "crossref": 25,
+    "maib": 3,
+    "gcaptain": 56
+  },
+  "query_coverage": [
+    {
+      "catalog": "crossref",
+      "state": "pending",
+      "query_windows": 142,
+      "successful_pages": 1
+    },
+    {
+      "catalog": "crossref",
+      "state": "retry",
+      "query_windows": 2,
+      "successful_pages": 0
+    },
+    {
+      "catalog": "gcaptain",
+      "state": "done",
+      "query_windows": 4,
+      "successful_pages": 4
+    },
+    {
+      "catalog": "gcaptain",
+      "state": "pending",
+      "query_windows": 98,
+      "successful_pages": 2
+    },
+    {
+      "catalog": "gdelt",
+      "state": "pending",
+      "query_windows": 14,
+      "successful_pages": 0
+    },
+    {
+      "catalog": "govuk",
+      "state": "pending",
+      "query_windows": 144,
+      "successful_pages": 17
+    },
+    {
+      "catalog": "maib",
+      "state": "done",
+      "query_windows": 2,
+      "successful_pages": 2
+    },
+    {
+      "catalog": "maib",
+      "state": "pending",
+      "query_windows": 33,
+      "successful_pages": 0
+    }
+  ],
+  "adjudication": {
+    "TP": null,
+    "FP": null,
+    "TN": null,
+    "FN": null
+  },
+  "documentary_review_date": "2026-12-03",
+  "cases": [
+    {
+      "case": "Eirini K",
+      "event_date": "2026-09-02",
+      "public_event_summary": "A ferry sank during a towing operation. The people aboard were rescued.",
+      "documentary_status": "official_account_and_concordant_press",
+      "review_basis": "Indexed excerpts retrieved 2026-12-03; direct page access was unavailable. Press accounts cite the coast guard, so independence is not established.",
+      "sources": [
+        {
+          "publisher": "Hellenic Coast Guard",
+          "url": "https://www.hcg.gr/el/epikairothta/eisroh-ydatwn-kai-by8ish-rymoylkoymenoy-eg-og-ploioy-sth-sifno-mhxanikh-blabh-fg-ploioy-sthn-andro-8anatoi-loyomenwn-sthn-kyllhnh-sth-leykimmh-ston-bolo-sta-me8ana-kai-sthn-xalkida/",
+          "access": "indexed_excerpt",
+          "lineage": "coast_guard"
+        },
+        {
+          "publisher": "Kathimerini",
+          "url": "https://www.ekathimerini.com/news/1314074/ferry-sinks-while-being-towed-off-sifnos-two-rescued/",
+          "access": "indexed_excerpt",
+          "lineage": "coast_guard"
+        },
+        {
+          "publisher": "ERT",
+          "url": "https://www.ertnews.gr/eidiseis/ellada/vythistike-rymoulkoumeno-ploio-anoixta-tis-sifnou-sooi-oi-dyo-epivainontes/",
+          "access": "indexed_excerpt",
+          "lineage": "unknown"
+        }
+      ],
+      "independent_confirmation": "not_established",
+      "original_seacommons_classification": null,
+      "seacommons_detection_date": null,
+      "classification_outcome": "indeterminate"
+    },
+    {
+      "case": "MSC Clorinda",
+      "event_date": "2026-10-30",
+      "public_event_summary": "A container ship affected by an engine malfunction was safely berthed.",
+      "documentary_status": "concordant_press",
+      "review_basis": "Indexed ANSA and Shipping Italy excerpts retrieved 2026-12-03. Underlying source independence has not been established.",
+      "sources": [
+        {
+          "publisher": "ANSA",
+          "url": "https://www.ansa.it/amp/puglia/notizie/2026/10/30/nave-in-avaria-ormeggiata-a-taranto-la-msc-clorinda_7070fc8c-d303-4dbe-a0fd-3d6699af5965.html",
+          "access": "indexed_excerpt",
+          "lineage": "unknown"
+        },
+        {
+          "publisher": "Shipping Italy",
+          "url": "https://www.shippingitaly.it/2026/10/30/approdata-in-sicurezza-a-taranto-la-maxi-portacontainer-di-msc-in-avaria/",
+          "access": "indexed_excerpt",
+          "lineage": "unknown"
+        }
+      ],
+      "independent_confirmation": "not_established",
+      "original_seacommons_classification": null,
+      "seacommons_detection_date": null,
+      "classification_outcome": "indeterminate"
+    }
+  ]
+}
