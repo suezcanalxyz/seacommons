@@ -1,0 +1,565 @@
+{
+  "schema": "archive-review-snapshot-v1",
+  "generated_at": "2026-12-03T18:11:56.850393+00:00",
+  "mode": "dated_snapshot",
+  "structural_scan": {
+    "source_observations": {
+      "rows": 3312350,
+      "complete": true
+    },
+    "vessel_tracks": {
+      "rows": 48612509,
+      "complete": true
+    }
+  },
+  "episode_total": 45079,
+  "catalog_records": 430,
+  "distinct_urls": 430,
+  "catalogs": {
+    "crossref": 25,
+    "gcaptain": 109,
+    "govuk": 293,
+    "maib": 3
+  },
+  "query_coverage": [
+    {
+      "catalog": "crossref",
+      "state": "pending",
+      "query_windows": 142,
+      "successful_pages": 1
+    },
+    {
+      "catalog": "crossref",
+      "state": "retry",
+      "query_windows": 2,
+      "successful_pages": 0
+    },
+    {
+      "catalog": "gcaptain",
+      "state": "done",
+      "query_windows": 9,
+      "successful_pages": 9
+    },
+    {
+      "catalog": "gcaptain",
+      "state": "pending",
+      "query_windows": 93,
+      "successful_pages": 3
+    },
+    {
+      "catalog": "gdelt",
+      "state": "pending",
+      "query_windows": 14,
+      "successful_pages": 0
+    },
+    {
+      "catalog": "govuk",
+      "state": "pending",
+      "query_windows": 144,
+      "successful_pages": 17
+    },
+    {
+      "catalog": "maib",
+      "state": "done",
+      "query_windows": 2,
+      "successful_pages": 2
+    },
+    {
+      "catalog": "maib",
+      "state": "pending",
+      "query_windows": 33,
+      "successful_pages": 0
+    }
+  ],
+  "adjudication": {
+    "TP": null,
+    "FP": null,
+    "TN": null,
+    "FN": null
+  },
+  "documentary_review_date": "2026-12-03",
+  "cases": [
+    {
+      "case": "ALSU / TUGBERK IMAMOGLU",
+      "event_date": "2026-09-02",
+      "public_event_summary": "Reported collision and sinking of commercial vessels.",
+      "documentary_status": "prior_documentary_lead",
+      "review_basis": "Previously archived public-source excerpts or investigation index; not independently reverified in this update.",
+      "sources": [
+        {
+          "publisher": "Anadolu Agency",
+          "url": "https://www.aa.com.tr/en/turkiye/2-commercial-ships-collide-off-istanbul-s-silivri-coast-10-crew-members-missing/4044734",
+          "access": "prior_search_excerpt",
+          "lineage": "unknown"
+        }
+      ],
+      "independent_confirmation": "not_established",
+      "original_seacommons_classification": null,
+      "seacommons_detection_date": null,
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      },
+      "external_publication_at": null,
+      "external_publication_precision": null,
+      "validation_at": null,
+      "detection_lead_time_minutes": null,
+      "lead_time_status": "not_established"
+    },
+    {
+      "case": "Eirini K",
+      "event_date": "2026-09-02",
+      "public_event_summary": "A ferry sank during a towing operation. The people aboard were rescued.",
+      "documentary_status": "official_account_and_concordant_press",
+      "review_basis": "Indexed excerpts retrieved 2026-12-03; direct page access was unavailable. Press accounts cite the coast guard, so independence is not established.",
+      "sources": [
+        {
+          "publisher": "Hellenic Coast Guard",
+          "url": "https://www.hcg.gr/el/epikairothta/eisroh-ydatwn-kai-by8ish-rymoylkoymenoy-eg-og-ploioy-sth-sifno-mhxanikh-blabh-fg-ploioy-sthn-andro-8anatoi-loyomenwn-sthn-kyllhnh-sth-leykimmh-ston-bolo-sta-me8ana-kai-sthn-xalkida/",
+          "access": "indexed_excerpt",
+          "lineage": "coast_guard"
+        },
+        {
+          "publisher": "Kathimerini",
+          "url": "https://www.ekathimerini.com/news/1314074/ferry-sinks-while-being-towed-off-sifnos-two-rescued/",
+          "access": "indexed_excerpt",
+          "lineage": "coast_guard"
+        },
+        {
+          "publisher": "ERT",
+          "url": "https://www.ertnews.gr/eidiseis/ellada/vythistike-rymoulkoumeno-ploio-anoixta-tis-sifnou-sooi-oi-dyo-epivainontes/",
+          "access": "indexed_excerpt",
+          "lineage": "unknown"
+        }
+      ],
+      "independent_confirmation": "not_established",
+      "original_seacommons_classification": null,
+      "seacommons_detection_date": null,
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      },
+      "external_publication_at": null,
+      "external_publication_precision": null,
+      "validation_at": null,
+      "detection_lead_time_minutes": null,
+      "lead_time_status": "not_established"
+    },
+    {
+      "case": "BLUE CARRIER 2",
+      "event_date": "2026-09-25",
+      "public_event_summary": "Fire reported aboard a commercial vessel.",
+      "documentary_status": "prior_documentary_lead",
+      "review_basis": "Previously archived public-source excerpts or investigation index; not independently reverified in this update.",
+      "sources": [
+        {
+          "publisher": "Hellenic Coast Guard",
+          "url": "https://www.hcg.gr/el/drasthriothtes/eyreia-epixeirhsh-antimetwpishs-pyrkagias-se-fg-og-ploio-boreia-ths-mykonoy/",
+          "access": "prior_search_excerpt",
+          "lineage": "unknown"
+        },
+        {
+          "publisher": "Hellenic Coast Guard",
+          "url": "https://www.hcg.gr/el/epikairothta/synexeia-enhmerwshs-anaforika-me-thn-eyreia-epixeirhsh-antimetwpishs-pyrkagias-se-fg-og-ploio-boreia-ths-mykonoy/",
+          "access": "prior_search_excerpt",
+          "lineage": "unknown"
+        }
+      ],
+      "independent_confirmation": "not_established",
+      "original_seacommons_classification": null,
+      "seacommons_detection_date": null,
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      },
+      "external_publication_at": null,
+      "external_publication_precision": null,
+      "validation_at": null,
+      "detection_lead_time_minutes": null,
+      "lead_time_status": "not_established"
+    },
+    {
+      "case": "IVYAN",
+      "event_date": "2026-10-11",
+      "public_event_summary": "Reported propulsion failure.",
+      "documentary_status": "prior_documentary_lead",
+      "review_basis": "Previously archived public-source excerpts or investigation index; not independently reverified in this update.",
+      "sources": [
+        {
+          "publisher": "Anadolu Agency",
+          "url": "https://www.aa.com.tr/en/turkiye/ship-traffic-suspended-in-istanbul-strait-after-tanker-suffers-engine-failure/4085448",
+          "access": "prior_search_excerpt",
+          "lineage": "unknown"
+        }
+      ],
+      "independent_confirmation": "not_established",
+      "original_seacommons_classification": null,
+      "seacommons_detection_date": null,
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      },
+      "external_publication_at": null,
+      "external_publication_precision": null,
+      "validation_at": null,
+      "detection_lead_time_minutes": null,
+      "lead_time_status": "not_established"
+    },
+    {
+      "case": "BILBAO TRADER",
+      "event_date": "2026-10-13",
+      "public_event_summary": "Reported loss of control and subsequent assistance.",
+      "documentary_status": "prior_documentary_lead",
+      "review_basis": "Previously archived public-source excerpts or investigation index; not independently reverified in this update.",
+      "sources": [
+        {
+          "publisher": "DHA",
+          "url": "https://www.dha.com.tr/yerel-haberler/istanbul/istanbul-bogazinda-suruklenen-gemi-kurtarildi-2962154",
+          "access": "prior_search_excerpt",
+          "lineage": "unknown"
+        },
+        {
+          "publisher": "SeaNews",
+          "url": "https://www.seanews.com.tr/article/massive-vessel-bilbao-trader-arrives-in-istanbul-port-mv7pej2f",
+          "access": "prior_search_excerpt",
+          "lineage": "unknown"
+        }
+      ],
+      "independent_confirmation": "not_established",
+      "original_seacommons_classification": null,
+      "seacommons_detection_date": null,
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      },
+      "external_publication_at": null,
+      "external_publication_precision": null,
+      "validation_at": null,
+      "detection_lead_time_minutes": null,
+      "lead_time_status": "not_established"
+    },
+    {
+      "case": "KILDA",
+      "event_date": "2026-10-13",
+      "public_event_summary": "Reported loss of a fishing vessel, listed in an investigation index.",
+      "documentary_status": "prior_documentary_lead",
+      "review_basis": "Previously archived public-source excerpts or investigation index; not independently reverified in this update.",
+      "sources": [
+        {
+          "publisher": "UK MAIB",
+          "url": "https://www.gov.uk/government/publications/marine-accident-investigation-branch-current-investigations",
+          "access": "prior_search_excerpt",
+          "lineage": "unknown"
+        }
+      ],
+      "independent_confirmation": "not_established",
+      "original_seacommons_classification": null,
+      "seacommons_detection_date": null,
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      },
+      "external_publication_at": null,
+      "external_publication_precision": null,
+      "validation_at": null,
+      "detection_lead_time_minutes": null,
+      "lead_time_status": "not_established"
+    },
+    {
+      "case": "VENEZIA",
+      "event_date": "2026-10-17",
+      "public_event_summary": "Reported ramp cable failure, subsequently repaired; no injury reported.",
+      "documentary_status": "prior_official_page_review",
+      "review_basis": "Archived notes record an official page review on 2026-12-03; not independently reverified in this update.",
+      "sources": [
+        {
+          "publisher": "Hellenic Coast Guard",
+          "url": "https://www.hcg.gr/el/epikairothta/blabh-katapelth-eg-og-ploioy-sthn-hgoymenitsa-aneyresh-parasyromenhs-boh8htikhs-lemboy-apo-ep-tr-sthn-paro-syllhpsh-5-hmedapwn-sto-portoxeli/",
+          "access": "prior_page_review",
+          "lineage": "unknown"
+        }
+      ],
+      "independent_confirmation": "not_established",
+      "original_seacommons_classification": null,
+      "seacommons_detection_date": null,
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      },
+      "external_publication_at": null,
+      "external_publication_precision": null,
+      "validation_at": null,
+      "detection_lead_time_minutes": null,
+      "lead_time_status": "not_established"
+    },
+    {
+      "case": "MEIN SCHIFF 3",
+      "event_date": "2026-10-25",
+      "public_event_summary": "Reported contact with moored vessels.",
+      "documentary_status": "prior_documentary_lead",
+      "review_basis": "Previously archived public-source excerpts or investigation index; not independently reverified in this update.",
+      "sources": [
+        {
+          "publisher": "Malta MSIU",
+          "url": "https://msiu.gov.mt/active-safety-investigations-2023/",
+          "access": "prior_search_excerpt",
+          "lineage": "unknown"
+        }
+      ],
+      "independent_confirmation": "not_established",
+      "original_seacommons_classification": null,
+      "seacommons_detection_date": null,
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      },
+      "external_publication_at": null,
+      "external_publication_precision": null,
+      "validation_at": null,
+      "detection_lead_time_minutes": null,
+      "lead_time_status": "not_established"
+    },
+    {
+      "case": "ALISUVAR MAMMADOV",
+      "event_date": "2026-10-28",
+      "public_event_summary": "Reported mechanical failure.",
+      "documentary_status": "prior_documentary_lead",
+      "review_basis": "Previously archived public-source excerpts or investigation index; not independently reverified in this update.",
+      "sources": [
+        {
+          "publisher": "Anadolu Agency",
+          "url": "https://www.aa.com.tr/tr/gundem/istanbul-bogazinda-gemi-trafigi-kargo-gemisindeki-arizanin-giderilmesinin-ardindan-acildi/4104572",
+          "access": "prior_search_excerpt",
+          "lineage": "unknown"
+        }
+      ],
+      "independent_confirmation": "not_established",
+      "original_seacommons_classification": null,
+      "seacommons_detection_date": null,
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      },
+      "external_publication_at": null,
+      "external_publication_precision": null,
+      "validation_at": null,
+      "detection_lead_time_minutes": null,
+      "lead_time_status": "not_established"
+    },
+    {
+      "case": "AS DREAM",
+      "event_date": "2026-10-30",
+      "public_event_summary": "Reported sinking.",
+      "documentary_status": "prior_documentary_lead",
+      "review_basis": "Previously archived public-source excerpts or investigation index; not independently reverified in this update.",
+      "sources": [
+        {
+          "publisher": "Cyprus JRCC",
+          "url": "https://www.gov.cy/jrcc/en/uncategorized/search-and-rescue-operation-coordinated-by-jrcc-larnaca-on-30-october-2026/",
+          "access": "prior_search_excerpt",
+          "lineage": "unknown"
+        },
+        {
+          "publisher": "Cyprus Mail",
+          "url": "https://cyprus-mail.com/2026/10/31/ten-rescued-after-ship-sinks-off-paphos-coast",
+          "access": "prior_search_excerpt",
+          "lineage": "unknown"
+        },
+        {
+          "publisher": "Politis",
+          "url": "https://en.politis.com.cy/news/cy-news/1060955/tanzania-flagged-cargo-ship-sinks-off-cyprus-all-10-crew-rescued",
+          "access": "prior_search_excerpt",
+          "lineage": "unknown"
+        }
+      ],
+      "independent_confirmation": "not_established",
+      "original_seacommons_classification": null,
+      "seacommons_detection_date": null,
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      },
+      "external_publication_at": null,
+      "external_publication_precision": null,
+      "validation_at": null,
+      "detection_lead_time_minutes": null,
+      "lead_time_status": "not_established"
+    },
+    {
+      "case": "MSC Clorinda",
+      "event_date": "2026-10-30",
+      "public_event_summary": "A container ship affected by an engine malfunction was safely berthed.",
+      "documentary_status": "concordant_press",
+      "review_basis": "Indexed ANSA and Shipping Italy excerpts retrieved 2026-12-03. Underlying source independence has not been established.",
+      "sources": [
+        {
+          "publisher": "ANSA",
+          "url": "https://www.ansa.it/amp/puglia/notizie/2026/10/30/nave-in-avaria-ormeggiata-a-taranto-la-msc-clorinda_7070fc8c-d303-4dbe-a0fd-3d6699af5965.html",
+          "access": "indexed_excerpt",
+          "lineage": "unknown"
+        },
+        {
+          "publisher": "Shipping Italy",
+          "url": "https://www.shippingitaly.it/2026/10/30/approdata-in-sicurezza-a-taranto-la-maxi-portacontainer-di-msc-in-avaria/",
+          "access": "indexed_excerpt",
+          "lineage": "unknown"
+        }
+      ],
+      "independent_confirmation": "not_established",
+      "original_seacommons_classification": null,
+      "seacommons_detection_date": null,
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      },
+      "external_publication_at": null,
+      "external_publication_precision": null,
+      "validation_at": null,
+      "detection_lead_time_minutes": null,
+      "lead_time_status": "not_established"
+    },
+    {
+      "case": "SERENE THEODORA",
+      "event_date": "2026-11-06",
+      "public_event_summary": "Occupational accident in an enclosed space, listed in an investigation index.",
+      "documentary_status": "prior_documentary_lead",
+      "review_basis": "Previously archived public-source excerpts or investigation index; not independently reverified in this update.",
+      "sources": [
+        {
+          "publisher": "Malta MSIU",
+          "url": "https://msiu.gov.mt/active-safety-investigations-2023/",
+          "access": "prior_search_excerpt",
+          "lineage": "unknown"
+        }
+      ],
+      "independent_confirmation": "not_established",
+      "original_seacommons_classification": null,
+      "seacommons_detection_date": null,
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      },
+      "external_publication_at": null,
+      "external_publication_precision": null,
+      "validation_at": null,
+      "detection_lead_time_minutes": null,
+      "lead_time_status": "not_established"
+    },
+    {
+      "case": "MIRO G",
+      "event_date": "2026-11-20",
+      "public_event_summary": "Reported propulsion difficulties and grounding.",
+      "documentary_status": "prior_documentary_lead",
+      "review_basis": "Previously archived public-source excerpts or investigation index; not independently reverified in this update.",
+      "sources": [
+        {
+          "publisher": "Malta MSIU",
+          "url": "https://msiu.gov.mt/active-safety-investigations-2023/",
+          "access": "prior_search_excerpt",
+          "lineage": "unknown"
+        }
+      ],
+      "independent_confirmation": "not_established",
+      "original_seacommons_classification": null,
+      "seacommons_detection_date": null,
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      },
+      "external_publication_at": null,
+      "external_publication_precision": null,
+      "validation_at": null,
+      "detection_lead_time_minutes": null,
+      "lead_time_status": "not_established"
+    },
+    {
+      "case": "MED EMRE",
+      "event_date": "2026-11-25",
+      "public_event_summary": "Reported capsizing.",
+      "documentary_status": "prior_documentary_lead",
+      "review_basis": "Previously archived public-source excerpts or investigation index; not independently reverified in this update.",
+      "sources": [
+        {
+          "publisher": "Malta MSIU",
+          "url": "https://msiu.gov.mt/active-safety-investigations-2023/",
+          "access": "prior_search_excerpt",
+          "lineage": "unknown"
+        },
+        {
+          "publisher": "Majorca Daily Bulletin",
+          "url": "https://www.majorcadailybulletin.com/news/local/2026/11/27/147779/massive-influx-water-into-the-ballast-tanks-believed-have-caused-capsizing-tanker-off-ibiza.html",
+          "access": "prior_search_excerpt",
+          "lineage": "unknown"
+        }
+      ],
+      "independent_confirmation": "not_established",
+      "original_seacommons_classification": null,
+      "seacommons_detection_date": null,
+      "classification_outcome": "indeterminate",
+      "seacommons_report": {
+        "summary": null,
+        "reported_at": null,
+        "publication_url": null,
+        "status": "publication_not_verified",
+        "review_note": "No dated SeaCommons editorial report verified in the material reviewed. This does not establish that no report exists."
+      },
+      "external_publication_at": null,
+      "external_publication_precision": null,
+      "validation_at": null,
+      "detection_lead_time_minutes": null,
+      "lead_time_status": "not_established"
+    }
+  ]
+}
