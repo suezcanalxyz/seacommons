@@ -1396,6 +1396,30 @@ def operator_measurement_contract(
     return _fast_cache_put("measurements", hours, payload)
 
 
+
+@router.get("/documentary-correlations")
+def documentary_correlations(
+    request: Request,
+    mode: str = Query("near", pattern="^(near|identity|all)$"),
+    family: str = Query("", max_length=80),
+    outcome: str = Query("", max_length=80),
+    query: str = Query("", max_length=150),
+    offset: int = Query(0, ge=0, le=1000000),
+    limit: int = Query(30, ge=1, le=100),
+) -> dict[str, Any]:
+    """Authenticated archive comparison, never live tracks or incident confirmation."""
+    _require_gateway(request)
+    import sqlite3
+    from core.api.routes.documentary_correlations import read_correlations
+
+    try:
+        return read_correlations(mode, family, outcome, query, offset, limit)
+    except (OSError, sqlite3.Error, ValueError):
+        raise HTTPException(status_code=503, detail="Retrospective worker checkpoint unavailable")
+
+
+
+
 @router.get("/scheduled-tasks")
 def futures_scheduled_tasks(request: Request) -> dict[str, Any]:
     """Read-only ChatGPT task snapshot, private to authenticated Futures users.

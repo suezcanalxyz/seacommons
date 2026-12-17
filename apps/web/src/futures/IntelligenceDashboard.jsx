@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import GlossaryText from './GlossaryText.jsx';
+import DocumentaryCorrelations from './DocumentaryCorrelations.jsx';
 import { retainedEvidence, retainedMetricFallback } from './retainedEvidence.js';
 
 const stages=[
@@ -32,7 +33,7 @@ function MetricSet({heading,rows,data}) {const [expanded,setExpanded]=useState(n
 import { fetchJson } from '../services/api/client.js';
 import { resolveSiteApiBase } from '../site/liveApi.js';
 
-const TABS = [['pipeline','Evidence pipeline'],['sources','Sources & types'],['quality','Evidence quality'],['sensors','Sensors & SAR'],['activity','Acquisition & logs']];
+const TABS = [['pipeline','Evidence pipeline'],['correlations','External correlations'],['sources','Sources & types'],['quality','Evidence quality'],['sensors','Sensors & SAR'],['activity','Acquisition & logs']];
 const stageKeys={raw:'raw_observations',normalized:'parsed_events',derived:'derived_cues',episodes:'maritime_episodes',hypotheses:'investigation_hypotheses',corroborated:'corroborated_episodes',review_ready:'review_ready',live:'public_live'};
 const stageDescriptions=Object.fromEntries(stages.map(s=>[s[0],s[2]]));
 const sourceHelp={
@@ -330,7 +331,7 @@ function StagePanels({rows,lookup}){
  return <div className="future-intelligence-metrics">{rows.map(([key,title,help])=><article className="future-intelligence-metric" key={key}><span>{title}</span><strong>{number(lookup?.[key])}</strong><p>{help}</p></article>)}</div>
 }
 export default function IntelligenceDashboard({ops,overall,period,setPeriod,navigate}){
- const [tab,setTab]=useState('pipeline');
+ const [tab,setTab]=useState(()=>new URLSearchParams(window.location.search).get('section')==='correlations'?'correlations':'pipeline');
  const operator=useOperatorMetrics(period);
  const sections=useOperatorSections(period,tab);
  const isOverall=period==='overall';
@@ -391,6 +392,7 @@ export default function IntelligenceDashboard({ops,overall,period,setPeriod,navi
    </div>
   </section>
  <nav className="future-intelligence-subnav" aria-label="Intelligence sections">{TABS.map(([key,title])=><button key={key} type="button" aria-pressed={key===tab} className={key===tab?'is-active':''} onClick={()=>setTab(key)}>{title}</button>)}</nav>
+ {tab==='correlations'&&<DocumentaryCorrelations navigate={navigate}/>}
  {tab==='pipeline'&&<section className="future-section future-intelligence-explanation"><h2>How to read the evidence pipeline</h2><p>Read each card according to its measurement clock, source and evidential threshold. Received records describe intake, updated episodes and hypotheses describe processing activity, and corroborated episodes are a separate verification state.</p><details><summary>Measurement clocks, confidence and limitations</summary><p>Received measures ingestion time; created measures new records; updated includes previous records processed again; observed uses the source timestamp. Consequently an investigation updated today is not necessarily new. Missing data never means zero.</p><p><GlossaryText>24 hours and 7 days are rolling windows. Overall counts retained records, not immutable lifetime intake. AIS historical counts may use database estimates. Publication requires separate safeguards, so corroboration and review readiness are not public incident totals.</GlossaryText></p>{isOverall&&<p>First stored intake: {stamp(raw?.first_last?.raw_first)}. Latest stored intake: {stamp(raw?.first_last?.raw_latest)}.</p>}</details></section>}
  {tab==='sources'&&<>{Object.entries(sourceHelp).slice(0,4).map(([key,help])=><Breakdown key={key} title={key.replaceAll('_',' ')} items={breakdown?.[key]} help={help}/>)}</>}
  {tab==='sensors'&&<><MetricSet heading="Sensors and signal coverage" rows={sensors} data={specialSensors}/><FleetView data={sections.data?.['sar-fleet']}/><SatelliteCandidates data={sections.data?.['satellite-queue']}/><HumanitarianCorrelation data={sections.data?.['humanitarian-ais-correlation']}/></>}
