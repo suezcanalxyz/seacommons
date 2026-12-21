@@ -1,3 +1,4 @@
+import ResearchDossiers from './ResearchDossiers.jsx';
 import { CaseReportOverview, ReportPanelHeader, ReportRow } from '../../components/ReportPanel.jsx';
 import { startTransition } from 'react';
 import { reviewedArchiveCase, archiveGeographicClues, geographicClueFeatures } from './humanitarianReview.js';
@@ -162,6 +163,8 @@ export default function PlayTimeline({ apiBase }) {
   const [selectedDay, setSelectedDay] = useState('');
   const [guideOpen, setGuideOpen] = useState(false);
   const [playToolTab, setPlayToolTab] = useState('archive');
+  const [researchOpen, setResearchOpen] = useState(false);
+  const researchEnabled = import.meta.env.VITE_PLAY_RESEARCH_DOSSIERS === '1';
   const [archiveLoading, setArchiveLoading] = useState(true);
   const [timelineRequest, setTimelineRequest] = useState(null);
   const timelineLoading = timelineRequest?.id === selectedId && timelineRequest?.pending;
@@ -1034,6 +1037,7 @@ export default function PlayTimeline({ apiBase }) {
 
   return (
     <main className={`cop-shell is-live-mode play-public-shell play-shell ${selectedId ? 'has-selection' : ''} ${archiveCollapsed ? 'is-archive-collapsed' : ''}`}>
+      {researchEnabled && researchOpen && <ResearchDossiers apiBase={apiBase} onClose={() => setResearchOpen(false)} />}
       {startupPending ? (
         <div className="play-startup-overlay" role="status" aria-live="polite" aria-label="Loading SeaCommons PLAY">
           <div className="play-startup-overlay__inner">
@@ -1077,6 +1081,7 @@ export default function PlayTimeline({ apiBase }) {
             <div><p>HISTORICAL SIGNAL FIELD</p><h1>Play</h1></div>
             <button type="button" onClick={() => { setCasesOpen(false); setArchiveCollapsed(true); setMobileTab('map'); }} aria-label="Close archive">−</button>
           </div>
+          {researchEnabled && <button className="rd-open" type="button" onClick={() => setResearchOpen(true)}>Research dossiers · private review</button>}
           <IntelligencePanelTabs label="Historical intelligence sections" value={playToolTab} onChange={setPlayToolTab}
             options={[{ id: 'archive', label: 'Archive', count: visibleIncidents.length }, { id: 'timeline', label: 'Timeline' }, { id: 'sources', label: 'Sources' }, { id: 'layers', label: 'Layers' }]} />
           {playToolTab === 'archive' && <>
