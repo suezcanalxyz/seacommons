@@ -1,0 +1,35 @@
+export const STATUS = {
+  historical_area_time_match: ['Area & time match','match'],
+  partial_coverage_no_area_match: ['Partial collection','limited'],
+  period_before_subject_archive: ['Before archive','limited'],
+  identity_unresolved: ['Identity unresolved','review'],
+  no_subject_archive: ['No subject archive','limited'],
+  no_observations_in_window: ['No observation in window','limited'],
+  observed_window_no_area_match: ['No area match','limited'],
+  query_error: ['Check unavailable','review'],
+};
+export function validSource(value) {
+  try { const u=new URL(value); return u.protocol==='https:' && !u.username && !u.password ? u.href : null; }
+  catch { return null; }
+}
+export function normalizeDossiers(value) {
+  if (value?.schema!=='seacommons-research-dossiers-v1' || !Array.isArray(value.rows) || value.rows.length>24) throw new Error('Unsupported dossier snapshot');
+  if (value.rows.some(row=>!row || typeof row.name!=='string' || !Object.hasOwn(STATUS,row.status) || !Array.isArray(row.window) || row.review!=='needs_review' || row.origin!=='not_established')) throw new Error('Invalid research context');
+  return value;
+}
+export function filterDossiers(rows,query,filter) {
+  const q=query.trim().toLowerCase();
+  return rows.filter(r=>(!q || [r.name,r.area,r.source?.kind].some(v=>String(v||'').toLowerCase().includes(q))) &&
+    (filter==='all' || (filter==='match' ? r.status==='historical_area_time_match' : STATUS[r.status]?.[1]===filter)));
+}
+export function metric(layer,key) {
+  if (!layer || ['outside_checkpoint','identity_unresolved','unavailable'].includes(layer.status)) return '—';
+  return Number.isInteger(layer[key]) ? new Intl.NumberFormat('en-GB').format(layer[key]) : '—';
+}
+export const coverageLabel = value => ({window_in_checkpoint:'Window in checkpoint',partial_checkpoint:'Partial coverage',outside_checkpoint:'Outside checkpoint',identity_unresolved:'Identity unresolved',unavailable:'Unavailable'})[value] || 'Unavailable';
+export function toCsv(rows) {
+  const escape=v=>'"'+String(v??'').replace(/^[=+\-@\t\r]/,"'$&").replaceAll('"','""')+'"';
+  const lines=[['Context','Area','Status','AIS timestamps','Intel records','Intel coverage','Episodes','Episode coverage','Review','External source','Cargo origin']];
+  for (const r of rows) lines.push([r.name,r.area,STATUS[r.status][0],r.ais?.distinct_observation_timestamps??'',metric(r.intel,'records'),coverageLabel(r.intel?.status),metric(r.episodes,'episodes'),coverageLabel(r.episodes?.status),'Needs review',validSource(r.source?.url)||'','Not established']);
+  return '\uFEFF'+lines.map(x=>x.map(escape).join(',')).join('\r\n');
+}
