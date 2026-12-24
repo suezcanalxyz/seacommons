@@ -23,13 +23,17 @@ test('sourced documentary archive requires linked candidate sources',()=>{
   assert.throws(()=>normalizeDossiers({...base,documentary:{episodes:[{...r,sources:[]}],intel_groups:[]}}));
   assert.throws(()=>normalizeDossiers({...base,documentary:{episodes:[{...r,status:'confirmed'}],intel_groups:[]}}));
 });
-test('map locations never invented: only eligible coarse public cells and named context areas',async()=>{
+test('editorial archive excludes weak worker leads, merges related port chapters, and uses only contextual locations',async()=>{
  const {buildCatalog,groupMapCases}=await import('./researchAtlas.js');
- const rows=[{name:'SAROS B',area:'Brindisi',status:'historical_area_time_match',source:{url:'https://example.org/a'}}];
- const snapshot={rows,documentary:{episodes:[{id:'EP-1',family:'gap_episode',sources:[{url:'https://example.org/a'}]},{id:'EP-2',family:'gap_episode',sources:[{url:'https://example.org/b'}]},{id:'EP-3',family:'gap_episode',sources:[{url:'https://example.org/c'}]}],intel_groups:[{id:'IG-1',sources:[{url:'https://example.org/d'}]}]},geography:{episode_locations:{'EP-1':{lat:37.5,lon:24.5,precision:'1_degree_cell',basis:'public_historical_observation'},'EP-2':{lat:37.41234,lon:24.4321,precision:'1_degree_cell',basis:'public_historical_observation'},'EP-3':{lat:37.5,lon:24.5,precision:'1_degree_cell',basis:'public_historical_observation'}}}};
- const cases=buildCatalog(snapshot);
- assert.equal(cases.length,5);assert.equal(cases.filter(r=>r.location).length,3);
- assert.equal(groupMapCases(cases).length,2);
- assert.equal(groupMapCases(cases).find(g=>g.kind==='cell').cases.length,2);
- assert.equal(cases.find(r=>r.id==='IG-1').location,null);
+ const rows=[{name:'SAROS B',area:'Brindisi',status:'historical_area_time_match',ais:{distinct_observation_timestamps:305}},{name:'NECO K',area:'Venezia-Marghera',status:'historical_area_time_match',ais:{distinct_observation_timestamps:2}}];
+ const snapshot={rows,documentary:{episodes:[{id:'weak',family:'gap_episode',sources:[{url:'https://example.org/a'}]}],intel_groups:[{id:'weak-intel'}]},editorial:[{id:'typed-1',title:'Strong lead',status:'typed_identity_lead',location_key:'black-sea',sources:[{url:'https://example.org/b'}]},{id:'typed-1',title:'Duplicate lead',status:'typed_identity_lead',location_key:'black-sea',sources:[{url:'https://example.org/b'}]},{id:'unlocated',title:'Coverage',status:'coverage_review',sources:[{url:'https://example.org/c'}]}]};
+ const cases=buildCatalog(snapshot);assert.equal(cases.length,3);assert.equal(cases[0].items.length,2);
+ assert.equal(groupMapCases(cases).length,3);assert.equal(groupMapCases(cases).find(g=>g.label==='Brindisi').observedCount,305);
+ assert.equal(cases.find(r=>r.id==='unlocated').location,null);assert.ok(!cases.some(r=>r.id==='weak'||r.id==='weak-intel'));
+});
+test('worker typed leads carry distinct identity and classification, never confirmed status',async()=>{
+ const base={schema:'seacommons-research-dossiers-v2',rows:[],documentary:{episodes:[],intel_groups:[]}};
+ const lead={id:'typed-one',title:'Worker match',date:'2026-10-12',status:'typed_identity_lead',metrics:[],sources:[{url:'https://example.org/source'}]};
+ assert.equal(normalizeDossiers({...base,editorial:[lead]}).editorial[0].status,'typed_identity_lead');
+ assert.throws(()=>normalizeDossiers({...base,editorial:[{...lead,status:'confirmed'}]}));
 });

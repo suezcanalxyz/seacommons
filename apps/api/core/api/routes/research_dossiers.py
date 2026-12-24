@@ -156,6 +156,8 @@ def read_documentary_snapshot(path=None):
     context["schema"] = "seacommons-research-dossiers-v2"
     context["documentary"] = documentary_catalog(p.parent)
     context["geography"] = read_geography(p.parent, {row["id"] for row in context["documentary"]["episodes"]})
+    context["editorial"] = read_editorial_selection(p.parent)
+    context["worker_audit"] = read_worker_audit(p.parent)
     return context
 
 def read_geography(directory, eligible_ids):
@@ -189,3 +191,94 @@ def read_geography(directory, eligible_ids):
         return {"status":"available","checked_at":datetime.fromtimestamp(p.stat().st_mtime, timezone.utc).isoformat(),"episode_locations":locations}
     except (OSError,ValueError,TypeError):
         return {"status":"unavailable","checked_at":None,"episode_locations":{}}
+
+def read_editorial_selection(directory, reviewed_path=None):
+    """Project a narrow editorial selection of existing case reviews; no name-only leads.
+    Archive counts are observational coverage, not confirmation of the incident.
+    """
+    directory = Path(directory)
+    out = []
+    def load(p):
+        try:
+            with Path(p).open("rb") as f:
+                raw=f.read(256*1024+1)
+            if len(raw)>256*1024: return {}
+            return json.loads(raw)
+        except (OSError,ValueError,TypeError):
+            return {}
+    if reviewed_path is None:
+        reviewed_path=Path(__file__).resolve().parents[4]/"web/public/archive/reviewed-cases.json"
+    reviewed=load(reviewed_path)
+    for case in reviewed.get("incidents",[]):
+        if case.get("incident_id")!="reviewed:contship-jet:2026-10-28":
+            continue
+        sources=[]
+        for event in case.get("timeline",[]):
+            url=safe_document_url(event.get("properties",{}).get("source_url"))
+            if not url: continue
+            kind=event.get("type")
+            role="Contextual satellite reference; does not confirm incident" if kind=="satellite" else "Public documentary account; attribution and full circumstances remain open"
+            sources.append({"url":url,"source":event.get("source","Archived source"),"title":event.get("properties",{}).get("mission","Satellite catalog") if kind=="satellite" else ("UN official submission" if kind=="official_submission" else "Reuters reporting"),"tier":"institutional" if kind=="official_submission" else "sensor" if kind=="satellite" else "reporting","published":str(event.get("at",""))[:10],"relation":role})
+        if len(sources)>=2:
+            out.append({"id":"reviewed-contship-jet","title":"CONTSHIP JET: a documented maritime incident","category":"Maritime security","area":"Black Sea region","date":case.get("event_date"),"status":"documented_report","description":"An existing reviewed SeaCommons case with public reporting, a diplomatic document and contextual satellite references. The imagery is not confirmation of the incident.","sources":sources,"location_key":"black-sea","assessment":"Reported incident documented in separate public records. The cited satellite scenes are contextual; attribution and detailed circumstances remain unresolved.","metrics":[{"label":"Documentary references","value":2,"note":"Reuters and UN official submission"},{"label":"Satellite catalog references","value":2,"note":"Sentinel-1 and Sentinel-2; context only"}],"archive":"reviewed-cases.json"})
+    batch=load(directory/"retrospective-batch-09-mediterranean.json")
+    follow=load(directory/"retrospective-batch-09-followup.json")
+    for name,key,title,cat,area,loc in [
+        ("BLUE CARRIER 2","blue-carrier-2","BLUE CARRIER 2: ferry fire review","Maritime safety","Aegean Sea / Mykonos","mykonos"),
+        ("SEAHORSE","seahorse","SEAHORSE: grounding and coverage review","Maritime safety","Mediterranean",None),
+    ]:
+        row=next((x for x in batch.get("cases",[]) if x.get("case")==name),None)
+        review=next((x for x in follow.get("cases",[]) if x.get("case")==name),None)
+        if not row or not review or row.get("event_date")!=review.get("historical_date"): continue
+        url=safe_document_url(row.get("source_url"))
+        q=review.get("record_quality",{})
+        if not url or not count(q.get("event_day_records")): continue
+        out.append({"id":key,"title":title,"category":cat,"area":area,"date":row["event_date"],"status":"coverage_review",
+            "description":"An incident-specific report and archived vessel observations on the reported day. No corresponding safety state was found in the reviewed records.",
+            "sources":[{"url":url,"source":"Kathimerini" if key=="blue-carrier-2" else "MarineTraffic maritime news","title":"Reported ferry fire" if key=="blue-carrier-2" else "Reported grounding following cargo shift","tier":"reporting","published":row["event_date"],"relation":"Incident-specific reporting; source independence and sensor confirmation not established"}],
+            "location_key":loc,"assessment":"The historical record establishes coverage on the reported day, not the fire, grounding, cause or outcome. No matching safety state was recovered.",
+            "metrics":[{"label":"Archived observations in review window","value":count(q.get("total")),"note":"Not independent sources"},{"label":"Event-day records","value":count(q.get("event_day_records")),"note":"Archive coverage only"},{"label":"Relevant safety states","value":count(q.get("relevant_states")),"note":"None observed in reviewed records; not disproof"},{"label":"Near-time receipts","value":count(q.get("receipt_near")),"note":"Receipt quality, not incident confirmation"}],
+            "archive":"retrospective-batch-09-followup.json"})
+    # Strongest current worker leads: explicit typed identity in preserved publisher text.
+    # Do not use shared names or date proximity as editorial admission criteria.
+    try:
+        with closing(readonly_worker_file(directory/"documentary-mass.sqlite3")) as db:
+            typed=db.execute("""SELECT l.canonical_url,l.source,l.published,l.verdict,l.has_full_text,l.publication_offset_days,e.episode_id,e.family,e.start_day,e.checked_at,e.version
+                FROM leads l JOIN episode_review e ON e.episode_id=l.episode_id WHERE l.identity_basis='typed' AND l.has_full_text=1
+                ORDER BY e.start_day DESC LIMIT 100""").fetchall()
+        for r in typed:
+            url=safe_document_url(r["canonical_url"])
+            if not url or r["family"]!="gap_episode": continue
+            if url=="https://en.portnews.ru/news/398135/":
+                name,title,area,loc="IVYAN","IVYAN: reported power loss and AIS gap review","Bosphorus region","bosphorus"
+            elif url.startswith("https://safety4sea.com/one-dead-three-missing-after-cargo-ship-reportedly-hit-by-drone-in-the-black-sea"):
+                name,title,area,loc="Cargo ship","Black Sea cargo-ship report: identity-linked review","Black Sea region","black-sea"
+            else:
+                continue # new typed leads require a reviewed editorial title and area
+            offset=r["publication_offset_days"]
+            out.append({"id":opaque_id("typed",r["episode_id"]),"title":title,"category":"Worker identity match","area":area,"date":r["start_day"],"status":"typed_identity_lead",
+                "description":"The latest documentary worker matched a stable vessel identifier in retrieved publisher text to an archived AIS-gap episode. This is a lead, not proof the report caused the reporting gap.",
+                "sources":[{"url":url,"source":r["source"],"title":"Incident-specific publisher article","tier":"reporting","published":str(r["published"] or "")[:10],"relation":"Explicit typed IMO in retained publisher text; the document and AIS family remain separate claims"}],
+                "location_key":loc,"assessment":"Identity basis is stronger than a name-only occurrence. Incident date, causal relevance, event location and independent source lineage still need verification.",
+                "metrics":[{"label":"Typed identifier matches","value":1,"note":"IMO in original publisher text"},{"label":"Publication offset (days)","value":offset,"note":"Relative to episode day; not incident date"}],
+                "archive":"documentary-mass.sqlite3 · v"+str(r["version"]),"checked_at":r["checked_at"],"classification":r["verdict"],"family":r["family"],"worker":True})
+    except (OSError,sqlite3.Error,ValueError):
+        pass
+    return out
+
+def read_worker_audit(directory):
+    """Expose aggregate provenance from the actual worker checkpoints."""
+    out = {}
+    for key,filename,fields in (
+        ("episodes","documentary-mass-latest.json",("generated_at","episodes_compared","episodes_total","episode_verdicts")),
+        ("intel","documentary-intel-latest.json",("generated_at","records_reviewed","near_documentary_subject_day_groups","confirmed")),
+    ):
+        try:
+            path=Path(directory)/filename
+            with path.open("rb") as f:raw=f.read(256*1024+1)
+            if len(raw)>256*1024:continue
+            val=json.loads(raw)
+            out[key]={field:val[field] for field in fields if field in val}
+        except (OSError,ValueError,TypeError):
+            continue
+    return out

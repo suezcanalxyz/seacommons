@@ -53,3 +53,18 @@ def test_geography_filters_precision_and_membership(tmp_path):
     assert geo['status']=='available'
     assert list(geo['episode_locations'])==['EP-good']
     assert m.read_geography(tmp_path/'missing',{'EP-good'})['status']=='unavailable'
+
+def test_editorial_worker_only_explicit_reviewed_identity(tmp_path):
+    import sqlite3
+    mass=tmp_path/'documentary-mass.sqlite3'
+    with sqlite3.connect(mass) as c:
+        c.executescript("""CREATE TABLE episode_review(episode_id TEXT,family TEXT,start_day TEXT,checked_at TEXT,version TEXT);
+        CREATE TABLE leads(episode_id TEXT,canonical_url TEXT,source TEXT,published TEXT,verdict TEXT,has_full_text INT,publication_offset_days INT,identity_basis TEXT);
+        INSERT INTO episode_review VALUES('private-typed','gap_episode','2026-10-14','2026-12-24','5.0'),('private-weak','gap_episode','2026-10-14','2026-12-24','5.0'),('private-unknown','gap_episode','2026-10-14','2026-12-24','5.0');
+        INSERT INTO leads VALUES('private-typed','https://en.portnews.ru/news/398135/','portnews','2026-10-12','identity_title_context_review',1,-2,'typed'),('private-weak','https://en.portnews.ru/news/398135/','portnews','2026-10-12','identity_title_context_review',1,-2,'name'),('private-unknown','https://example.org/new','unknown','2026-10-12','identity_title_context_review',1,-2,'typed');""")
+    selected=m.read_editorial_selection(tmp_path, reviewed_path=tmp_path/'unavailable.json')
+    assert len(selected)==1 and selected[0]['status']=='typed_identity_lead'
+    assert selected[0]['classification']=='identity_title_context_review'
+    assert selected[0]['worker'] is True
+    assert 'private-typed' not in str(selected)
+    assert 'private-weak' not in str(selected)

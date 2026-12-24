@@ -20,6 +20,7 @@ export function normalizeDossiers(value) {
     if(!Array.isArray(items)||items.length>5000||items.some(r=>!r||typeof r.id!=='string'||r.status!=='candidate_only'||!Array.isArray(r.sources)||r.sources.length===0||r.sources.some(s=>!validSource(s?.url))))throw new Error('Invalid sourced candidate collection');
     if(new Set(items.map(r=>r.id)).size!==items.length)throw new Error('Duplicate candidate identity');
   }
+  if(value.editorial!==undefined && (!Array.isArray(value.editorial)||value.editorial.length>100||value.editorial.some(r=>!r||typeof r.id!=='string'||typeof r.title!=='string'||typeof r.date!=='string'||!['coverage_review','documented_report','typed_identity_lead'].includes(r.status)||!Array.isArray(r.sources)||!r.sources.length||r.sources.some(s=>!validSource(s.url))||!Array.isArray(r.metrics))))throw new Error('Invalid curated evidence selection');
   return value;
 }
 export function filterDossiers(rows,query,filter) {
