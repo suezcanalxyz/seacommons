@@ -1,3 +1,4 @@
+import ResearchDossiers from './ResearchDossiers.jsx';
 import { CaseReportOverview, ReportPanelHeader, ReportRow } from '../../components/ReportPanel.jsx';
 import { startTransition } from 'react';
 import { reviewedArchiveCase, archiveGeographicClues, geographicClueFeatures } from './humanitarianReview.js';
@@ -126,6 +127,12 @@ function cutoffLabel(state) {
 }
 
 export default function PlayTimeline({ apiBase }) {
+  // Private sourced-only review replaces the raw archive in the explicit preview.
+  if (import.meta.env.VITE_PLAY_RESEARCH_DOSSIERS === '1') return <ResearchDossiers apiBase={apiBase} />;
+  return <PlayTimelineArchive apiBase={apiBase} />;
+}
+
+function PlayTimelineArchive({ apiBase }) {
   const mapNodeRef = useRef(null);
   const mapRef = useRef(null);
   const fallbackMapRef = useRef(null);

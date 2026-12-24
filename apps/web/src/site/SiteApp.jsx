@@ -10,6 +10,7 @@ import SystemView from './sections/SystemView.jsx';
 import MDA from './sections/MDA.jsx';
 import Governance from './sections/Governance.jsx';
 import Closing from './sections/Closing.jsx';
+import ResearchDossiers from '../features/play/ResearchDossiers.jsx';
 
 /** Progress bar bound to scroll — a small premium cue, transform-only. */
 function ScrollProgress() {
@@ -35,6 +36,7 @@ function ScrollProgress() {
 }
 
 export default function SiteApp() {
+  if (import.meta.env.VITE_PLAY_RESEARCH_DOSSIERS === '1') return <ResearchDossiers apiBase={window.location.origin} initialView="home" allowOperatorLoad={false}/>;
   return (
     <>
       <ScrollProgress />
