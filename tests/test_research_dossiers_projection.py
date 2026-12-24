@@ -40,3 +40,16 @@ def test_catalog_only_documented_candidates(tmp_path):
     assert data['episodes'][0]['status']=='candidate_only'
     assert data['intel_groups'][0]['sources'][0]['tier']=='institutional'
     assert 'private-episode' not in str(data) and 'private-subject' not in str(data)
+
+def test_geography_filters_precision_and_membership(tmp_path):
+    import json
+    p=tmp_path/'research-dossiers-geography-private.json'
+    p.write_text(json.dumps({'schema':'seacommons-research-geography-v1','episode_locations':{
+        'EP-good':{'lat':37.5,'lon':24.5,'precision':'1_degree_cell','basis':'public_historical_observation'},
+        'EP-exact':{'lat':37.1234,'lon':24.1234,'precision':'1_degree_cell','basis':'public_historical_observation'},
+        'EP-not-member':{'lat':37.5,'lon':24.5,'precision':'1_degree_cell','basis':'public_historical_observation'},
+        'EP-other-basis':{'lat':37.5,'lon':24.5,'precision':'1_degree_cell','basis':'unverified'}}}))
+    geo=m.read_geography(tmp_path,{'EP-good','EP-exact','EP-other-basis'})
+    assert geo['status']=='available'
+    assert list(geo['episode_locations'])==['EP-good']
+    assert m.read_geography(tmp_path/'missing',{'EP-good'})['status']=='unavailable'

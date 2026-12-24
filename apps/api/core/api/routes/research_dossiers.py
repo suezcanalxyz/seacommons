@@ -155,4 +155,37 @@ def read_documentary_snapshot(path=None):
     context["counts"]["area_matches"] = sum(x["status"]=="historical_area_time_match" for x in context["rows"])
     context["schema"] = "seacommons-research-dossiers-v2"
     context["documentary"] = documentary_catalog(p.parent)
+    context["geography"] = read_geography(p.parent, {row["id"] for row in context["documentary"]["episodes"]})
     return context
+
+def read_geography(directory, eligible_ids):
+    """Optional historical area index, constrained to already sourced episodes.
+
+    The index is produced by a read-only exact join with the public historical
+    PLAY projection. No vessel IDs, raw coordinates, tracks or inferred event
+    geometry are admitted here. Missing geography never acquires a fallback.
+    """
+    import math
+    from datetime import datetime, timezone
+    p = Path(directory) / "research-dossiers-geography-private.json"
+    try:
+        with p.open("rb") as f:
+            raw = f.read(512 * 1024 + 1)
+        if len(raw) > 512 * 1024:
+            raise ValueError("Geography snapshot exceeds bound")
+        data = json.loads(raw)
+        if data.get("schema") != "seacommons-research-geography-v1" or not isinstance(data.get("episode_locations"), dict):
+            raise ValueError("Invalid geography snapshot")
+        locations = {}
+        for key, row in data["episode_locations"].items():
+            if key not in eligible_ids or not isinstance(row, dict):
+                continue
+            lat, lon = row.get("lat"), row.get("lon")
+            if not all(type(v) in (int,float) and math.isfinite(v) and v-math.floor(v)==0.5 for v in (lat,lon)):
+                continue
+            if not (-90 < lat < 90 and -180 < lon < 180) or row.get("precision")!="1_degree_cell" or row.get("basis")!="public_historical_observation":
+                continue
+            locations[key]={"lat":lat,"lon":lon,"precision":"1_degree_cell","basis":"public_historical_observation"}
+        return {"status":"available","checked_at":datetime.fromtimestamp(p.stat().st_mtime, timezone.utc).isoformat(),"episode_locations":locations}
+    except (OSError,ValueError,TypeError):
+        return {"status":"unavailable","checked_at":None,"episode_locations":{}}
