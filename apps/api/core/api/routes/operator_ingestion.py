@@ -16,7 +16,7 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi import APIRouter, HTTPException, Query, Request, Response
 from sqlalchemy import func, or_, text
 
 from core.config import config
@@ -106,6 +106,19 @@ def _dt(value: datetime | None) -> str | None:
 
 def _since(hours: int) -> datetime:
     return datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(hours=hours)
+
+
+@router.get("/research-dossiers")
+def operator_research_dossiers(request: Request, response: Response) -> dict[str, Any]:
+    """Research checkpoint only; separate from public Play case publication."""
+    _require_gateway(request)
+    from core.api.routes.research_dossiers import read_documentary_snapshot
+    import sqlite3
+    response.headers["Cache-Control"] = "private, no-store"
+    try:
+        return read_documentary_snapshot()
+    except (OSError, ValueError, KeyError, TypeError, sqlite3.Error):
+        raise HTTPException(status_code=503, detail="Research dossier checkpoint unavailable")
 
 
 @router.get("/sar-fleet")
